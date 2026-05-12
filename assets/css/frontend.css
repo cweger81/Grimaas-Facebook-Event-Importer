@@ -1,0 +1,213 @@
+.grimaas-facebook-events {
+	--gfe-bg: linear-gradient(180deg, #fffdf8 0%, #f7f1e6 100%);
+	--gfe-surface: #fffaf1;
+	--gfe-border: rgba(82, 48, 23, 0.14);
+	--gfe-text: #2e1a10;
+	--gfe-muted: #7d5b46;
+	--gfe-accent: #9f5b2d;
+	--gfe-accent-strong: #6f3413;
+	display: grid;
+	gap: 1.25rem;
+}
+
+.grimaas-facebook-events.is-layout-grid {
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.grimaas-facebook-events.is-layout-list {
+	grid-template-columns: 1fr;
+}
+
+.grimaas-facebook-events__card {
+	display: grid;
+	overflow: hidden;
+	border: 1px solid var(--gfe-border);
+	border-radius: 22px;
+	background: var(--gfe-bg);
+	box-shadow: 0 18px 40px rgba(73, 42, 19, 0.08);
+	color: var(--gfe-text);
+}
+
+.grimaas-facebook-events.is-layout-list .grimaas-facebook-events__card {
+	grid-template-columns: minmax(180px, 320px) 1fr;
+}
+
+.grimaas-facebook-events__media {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	background: #ead7c1;
+	aspect-ratio: 16 / 10;
+}
+
+.grimaas-facebook-events.is-layout-list .grimaas-facebook-events__media {
+	height: 100%;
+	aspect-ratio: auto;
+	min-height: 100%;
+}
+
+.grimaas-facebook-events__media img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transform: scale(1.001);
+	transition: transform 220ms ease;
+}
+
+.grimaas-facebook-events__card:hover .grimaas-facebook-events__media img,
+.grimaas-facebook-events__card:focus-within .grimaas-facebook-events__media img {
+	transform: scale(1.04);
+}
+
+.grimaas-facebook-events__content {
+	display: grid;
+	gap: 0.8rem;
+	padding: 1.25rem;
+	background: transparent !important;
+}
+
+.grimaas-facebook-events__eyebrow {
+	margin: 0;
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--gfe-accent) !important;
+}
+
+.grimaas-facebook-events__title {
+	margin: 0;
+	font-size: clamp(1.2rem, 2vw, 1.55rem);
+	line-height: 1.15;
+	font-family: Georgia, "Times New Roman", serif !important;
+	color: var(--gfe-text) !important;
+	text-shadow: none !important;
+	text-align: center;
+}
+
+.grimaas-facebook-events__meta {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	justify-self: center;
+	width: 100%;
+	gap: 0.55rem;
+	font-size: 0.95rem;
+	color: var(--gfe-muted) !important;
+}
+
+.grimaas-facebook-events__meta span {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.38rem 0.72rem;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.75);
+	border: 1px solid rgba(82, 48, 23, 0.1);
+	color: var(--gfe-muted) !important;
+	min-height: 2rem;
+}
+
+.grimaas-facebook-events__date {
+	font-size: 1.18rem;
+	font-weight: 800;
+	line-height: 1.2;
+	color: var(--gfe-accent-strong) !important;
+	padding: 0.46rem 0.78rem !important;
+	background: #fff7ea !important;
+	border-color: rgba(111, 52, 19, 0.22) !important;
+}
+
+.grimaas-facebook-events__description {
+	margin: 0;
+	line-height: 1.6;
+	color: #4b3122 !important;
+	text-shadow: none !important;
+}
+
+.grimaas-facebook-events__details {
+	margin: 0;
+}
+
+.grimaas-facebook-events__summary {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0;
+	background: none;
+	border: 0;
+	color: var(--gfe-accent-strong) !important;
+	font-weight: 700;
+	cursor: pointer;
+	list-style: none;
+}
+
+.grimaas-facebook-events__summary::-webkit-details-marker {
+	display: none;
+}
+
+.grimaas-facebook-events__summary-label--less {
+	display: none;
+}
+
+.grimaas-facebook-events__details[open] .grimaas-facebook-events__summary-label--more {
+	display: none;
+}
+
+.grimaas-facebook-events__details[open] .grimaas-facebook-events__summary-label--less {
+	display: inline;
+}
+
+.grimaas-facebook-events__description-wrap {
+	margin-top: 0.65rem;
+}
+
+.grimaas-facebook-events__footer {
+	margin: 0.3rem 0 0;
+}
+
+.grimaas-facebook-events__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.82rem 1.15rem;
+	border-radius: 999px;
+	background: linear-gradient(135deg, var(--gfe-accent) 0%, var(--gfe-accent-strong) 100%);
+	color: #fff7f0 !important;
+	font-weight: 700;
+	text-decoration: none !important;
+	transition: transform 180ms ease, box-shadow 180ms ease;
+	box-shadow: 0 10px 24px rgba(111, 52, 19, 0.22);
+	border: 0 !important;
+}
+
+.grimaas-facebook-events__button:hover,
+.grimaas-facebook-events__button:focus {
+	transform: translateY(-1px);
+	box-shadow: 0 14px 30px rgba(111, 52, 19, 0.26);
+	color: #fff7f0 !important;
+}
+
+.grimaas-facebook-events__content p,
+.grimaas-facebook-events__content h3,
+.grimaas-facebook-events__content a,
+.grimaas-facebook-events__content span {
+	opacity: 1 !important;
+	visibility: visible !important;
+	filter: none !important;
+}
+
+.grimaas-facebook-events-empty {
+	margin: 0;
+	padding: 1rem 1.1rem;
+	border-radius: 16px;
+	background: #f8f3eb;
+	border: 1px solid rgba(82, 48, 23, 0.12);
+	color: #5d4334;
+}
+
+@media (max-width: 720px) {
+	.grimaas-facebook-events.is-layout-list .grimaas-facebook-events__card {
+		grid-template-columns: 1fr;
+	}
+}
